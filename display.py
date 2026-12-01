@@ -1,10 +1,10 @@
 import board
 #import displayio       # For OLED
 #import terminalio       # For OLED
-#from adafruit_display_text import label       # For OLED
 #from i2cdisplaybus import I2CDisplayBus       # For OLED
 #import busio       # For OLED
 #import adafruit_displayio_ssd1306       # For OLED
+#import bitmaptools       # For OLED
 import neopixel       # For NEO Pixel
 if board.board_id == 'raspberry_pi_pico':
     import raspberry_pi_pico as hw
