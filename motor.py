@@ -66,7 +66,7 @@ class DriveMotor:
             if self.modes[self.mode_number] == "same_speed":
                 for (channel, direction) in enumerate(self.direction_signs): 
                     self.speeds_and_directions[channel] = (self.speed[self.hw.BASE_CHANNEL], direction)
-            elif self.modes[self.mode_number] == "separate_speed":
+            elif self.modes[self.mode_number] == "separate":
                 for (channel, direction) in enumerate(self.direction_signs): 
                     self.speeds_and_directions[channel] = (self.speed[channel], direction)
 
@@ -106,7 +106,7 @@ class DriveMotor:
             else:
                 self.direction_signs[channel] = 1
             
-        if self.modes[self.mode_number] == "separate_speed":
+        if self.modes[self.mode_number] == "separate":
             self.separate_speed()
         elif self.modes[self.mode_number] == "same_speed":
             self.same_speed()
