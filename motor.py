@@ -88,15 +88,15 @@ class DriveMotor:
 
     def separate_speed(self):
         for channel in range(len(self.direction_signs)):
-            self.talon_speed_controller[channel] = self.speed[channel] * self.direction_signs[channel]
+            self.talon_speed_controller[channel].throttle = self.speed[channel] * self.direction_signs[channel]
 
     def same_speed(self):
         for (channel, direction) in enumerate(self.direction_signs):
-            self.talon_speed_controller[channel] = self.speed[self.hw.BASE_CHANNEL] * direction
+            self.talon_speed_controller[channel].throttle = self.speed[self.hw.BASE_CHANNEL] * direction
 
     def no_mode(self):
         for channel in range(len(self.direction_signs)):
-            self.talon_speed_controller[channel] = 0
+            self.talon_speed_controller[channel].throttle = 0
     
     def run_motor(self):
         self.update_speed()
